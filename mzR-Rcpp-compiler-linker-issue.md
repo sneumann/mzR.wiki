@@ -33,13 +33,13 @@ The maintainers will bump the `mzR` version as soon as a new `Rcpp` is available
 
 1) Update `mzR`
 ```s
-library("BiocInstaller")
-biocLite("mzR")
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install("mzR")
 ```
 2) Upgrade your Bioconductor installation
 ```s
-library("BiocInstaller")
-biocLite("BiocUpgrade")
+BiocManager::install()
 ```
 3) If despite the above you still have issues, send an email to the Bioconductor mailing list (as advised in the message above). Feel free to put the maintainers in cc.
 
